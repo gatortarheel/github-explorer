@@ -1,0 +1,61 @@
+.pr-list {
+  padding: 0 16px;
+}
+
+.pr-card {
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+.pr-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.pr-header a {
+  color: #0366d6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pr-header a:hover {
+  text-decoration: underline;
+}
+
+.pr-state {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pr-state.open {
+  background-color: #e6ffed;
+  color: #2da44e;
+}
+
+.pr-state.closed {
+  background-color: #ffeef0;
+  color: #cb2431;
+}
+
+.pr-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #586069;
+}
+
+.pr-meta img {
+  border-radius: 50%;
+}
+
+.error {
+  color: red;
+}

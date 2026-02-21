@@ -1,0 +1,29 @@
+<div class="pr-list">
+  @if (repo()) {
+    <h2>Pull Requests: {{ repo()!.name }}</h2>
+
+    @if (loading()) {
+      <p>Loading pull requests...</p>
+    } @else if (error()) {
+      <p class="error">{{ error() }}</p>
+    } @else if (pullRequests().length === 0) {
+      <p>No pull requests found.</p>
+    } @else {
+      @for (pr of pullRequests(); track pr.id) {
+        <div class="pr-card">
+          <div class="pr-header">
+            <span class="pr-state" [class.open]="pr.state === 'open'" [class.closed]="pr.state === 'closed'">
+              {{ pr.state }}
+            </span>
+            <a [href]="pr.html_url" target="_blank">#{{ pr.number }} {{ pr.title }}</a>
+          </div>
+          <div class="pr-meta">
+            <img [src]="pr.user.avatar_url" [alt]="pr.user.login" width="20" height="20" />
+            <span>{{ pr.user.login }}</span>
+            <span>opened {{ pr.created_at | date:'shortDate' }}</span>
+          </div>
+        </div>
+      }
+    }
+  }
+</div>

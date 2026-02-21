@@ -1,0 +1,26 @@
+<div class="repo-list">
+  @if (loading()) {
+    <p>Loading repositories...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    @for (repo of repos(); track repo.id) {
+      <div
+        class="repo-card"
+        (click)="selectRepo(repo)"
+        (keyup.enter)="selectRepo(repo)"
+        tabindex="0"
+        role="button"
+        [attr.aria-label]="'View pull requests for ' + repo.name"
+      >
+        <h3>{{ repo.name }}</h3>
+        <p>{{ repo.description || 'No description' }}</p>
+        <div class="repo-meta">
+          <span>⭐ {{ repo.stargazers_count }}</span>
+          <span>🐛 {{ repo.open_issues_count }} issues</span>
+          <span>Updated: {{ repo.updated_at | date:'shortDate' }}</span>
+        </div>
+      </div>
+    }
+  }
+</div>
